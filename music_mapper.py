@@ -124,7 +124,7 @@ class GeekatplayLoadAudio:
     RETURN_TYPES = ("AUDIO", "STRING")
     RETURN_NAMES = ("audio", "audio_path")
     FUNCTION = "load_audio"
-    CATEGORY = "Geekatplay Studio/Audio"
+    CATEGORY = "Geekatplay Studio - Vladimir Chopine/Audio"
 
     def load_audio(self, audio_file, custom_path=""):
         resolved_path = ""
@@ -177,7 +177,7 @@ class GeekatplaySaveAudio:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("saved_path",)
     FUNCTION = "save_audio"
-    CATEGORY = "Geekatplay Studio/Audio"
+    CATEGORY = "Geekatplay Studio - Vladimir Chopine/Audio"
     OUTPUT_NODE = True
 
     def save_audio(self, audio, filename_prefix):
@@ -217,7 +217,7 @@ class GeekatplayPreviewAudio:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("temp_path",)
     FUNCTION = "preview_audio"
-    CATEGORY = "Geekatplay Studio/Audio"
+    CATEGORY = "Geekatplay Studio - Vladimir Chopine/Audio"
     OUTPUT_NODE = True
 
     def preview_audio(self, audio):
@@ -260,7 +260,7 @@ class GeekatplayDisplayTextBox:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("text",)
     FUNCTION = "display_text"
-    CATEGORY = "Geekatplay Studio/Audio"
+    CATEGORY = "Geekatplay Studio - Vladimir Chopine/Audio"
     OUTPUT_NODE = True
 
     def display_text(self, text, display_text=""):
@@ -291,7 +291,7 @@ class GeekatplayAudioToSpectrogram:
     RETURN_TYPES = ("IMAGE", "STRING")
     RETURN_NAMES = ("image", "metadata_json")
     FUNCTION = "generate_spectrogram"
-    CATEGORY = "Geekatplay Studio/Spectrogram"
+    CATEGORY = "Geekatplay Studio - Vladimir Chopine/Spectrogram"
 
     def generate_spectrogram(self, audio, mode, colormap, n_fft, hop_length, n_mels, duration, sample_rate, channel_mode):
         waveform = audio["waveform"][0].cpu().numpy()
@@ -425,7 +425,7 @@ class GeekatplaySpectrogramToAudio:
     RETURN_TYPES = ("AUDIO",)
     RETURN_NAMES = ("audio",)
     FUNCTION = "reconstruct_audio"
-    CATEGORY = "Geekatplay Studio/Spectrogram"
+    CATEGORY = "Geekatplay Studio - Vladimir Chopine/Spectrogram"
 
     def reconstruct_audio(self, image, reconstruct_mode, griffin_lim_iter, sample_rate, n_fft, hop_length, n_mels, metadata_json=""):
         meta = {}
@@ -557,7 +557,7 @@ class GeekatplayMusicAnalyser:
     RETURN_TYPES = ("STRING", "STRING")
     RETURN_NAMES = ("prompt", "extracted_features_json")
     FUNCTION = "analyze_music"
-    CATEGORY = "Geekatplay Studio/Audio"
+    CATEGORY = "Geekatplay Studio - Vladimir Chopine/Audio"
     OUTPUT_NODE = True
 
     def analyze_music(self, audio, analysis_engine="LAION-CLAP Deep Learning (Auto-Download)", prompt_style="Suno / Udio Style (Comma-Separated Tags)", ollama_url="http://localhost:11434", ollama_model="llama3", additional_context=""):
